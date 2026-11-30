@@ -3,15 +3,26 @@
    用途：覆盖主题中写死的颜色，使其与暗色模式协调
    ========================================================================== */
 
-/* 页脚：主题用 $light-blue（= $theme-color）硬编码，暗色下与卡片统一 */
-[data-theme='dark'] #footer {
+/* 页脚：与卡片同底色，暗色/亮色都随 --card-bg 走 */
+#footer {
   background-color: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   transition: background-color 0.3s ease-in-out;
 }
 
 /* 页脚链接的 hover 色同样是主题色，暗色下改为文字色避免突兀 */
 [data-theme='dark'] #footer a:hover {
   color: var(--text-highlight-color);
+}
+
+/* 页脚底色变半透明后，文字改用主题文字色，
+   否则亮色模式下「浅灰字 + 半透明白底」会看不清 */
+#footer,
+#footer a,
+#footer .copyright,
+#footer .framework-info {
+  color: var(--font-color);
 }
 
 /* ==========================================================================
@@ -54,4 +65,73 @@ tt,
 #article-container .highlight * {
   font-family: 'JetBrains Mono', consolas, Menlo, 'PingFang SC',
     'Microsoft YaHei', monospace !important;
+}
+
+/* ==========================================================================
+   全站统一背景 + 半透明毛玻璃文字层
+   背景图由 _config.butterfly.yml 的 background 渲染成 #web_bg（fixed 全屏）
+   ========================================================================== */
+
+/* 页首 banner 透明，让同一张 #web_bg 从顶部连续到底部；
+   高度与遮罩（mask.header）保持主题原样，不影响标题可读性。
+   注意背景色也要一起清掉：主题在 head.styl:4 给 #page-header
+   写了 background-color: $light-blue，只去图片会露出这块蓝色 */
+#page-header {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* 卡片底色半透明。主题的 .cardHover 混入统一用 --card-bg，
+   改这一个变量即可让文章卡、侧栏卡、正文卡、分页一起半透明 */
+html:root {
+  --card-bg: rgba(255, 255, 255, 0.72);
+}
+
+html[data-theme='dark'] {
+  --card-bg: rgba(18, 18, 18, 0.55);
+}
+
+/* 毛玻璃 + 圆角 + 细边框。
+   注意 #page 等容器的主体规则来自 .cardHover 的 @extend，
+   特异性与这里相同，靠 custom.css 后加载取胜 */
+#recent-posts .recent-post-item,
+#aside-content .card-widget,
+.layout > div:first-child:not(.recent-posts),
+#pagination .page-number:not(.current),
+#pagination .extend {
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 16px;
+}
+
+html[data-theme='dark'] #recent-posts .recent-post-item,
+html[data-theme='dark'] #aside-content .card-widget,
+html[data-theme='dark'] .layout > div:first-child:not(.recent-posts),
+html[data-theme='dark'] #pagination .page-number:not(.current),
+html[data-theme='dark'] #pagination .extend {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* 背景图的暗化程度。
+   主题默认暗色给 #web_bg 铺了 70% 黑，页首再叠 60% 的 --mark-bg，
+   两者相加会把背景图压成一片黑。这里分别减淡，保住图片观感，
+   同时留一点暗化保证首屏白色标题可读。数值可按需微调 */
+html[data-theme='dark'] #web_bg::before {
+  background-color: rgba(0, 0, 0, 0.4) !important;
+}
+
+#page-header:not(.not-top-img)::before {
+  background-color: rgba(0, 0, 0, 0.35) !important;
+}
+
+html[data-theme='dark'] #page-header:not(.not-top-img)::before {
+  background-color: rgba(0, 0, 0, 0.2) !important;
+}
+
+/* 页首遮罩减淡后，给首页大标题补一层文字阴影，白字压在亮背景上也清楚 */
+#site-info,
+#site-title,
+#site-subtitle {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
 }
