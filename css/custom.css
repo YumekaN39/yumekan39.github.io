@@ -1,0 +1,57 @@
+/* ==========================================================================
+   站点自定义样式
+   用途：覆盖主题中写死的颜色，使其与暗色模式协调
+   ========================================================================== */
+
+/* 页脚：主题用 $light-blue（= $theme-color）硬编码，暗色下与卡片统一 */
+[data-theme='dark'] #footer {
+  background-color: var(--card-bg);
+  transition: background-color 0.3s ease-in-out;
+}
+
+/* 页脚链接的 hover 色同样是主题色，暗色下改为文字色避免突兀 */
+[data-theme='dark'] #footer a:hover {
+  color: var(--text-highlight-color);
+}
+
+/* ==========================================================================
+   字体
+   正文字体：霞鹜文楷（LXGW WenKai），由 lxgw-wenkai-webfont 按需分片加载
+   代码字体：JetBrains Mono
+   ========================================================================== */
+
+/* 界面/正文。覆盖 body 及表单控件（它们不继承 body 的字体），
+   并同步站点标题，避免中英文混排出戏 */
+html,
+body,
+button,
+input,
+select,
+textarea,
+.site-title,
+#site-name {
+  font-family: 'LXGW WenKai', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+/* 代码块、行内代码、键盘按键等。
+   主题对 .highlight 和 kbd 都有写死的字体规则（且使用了 !important），
+   这里同样加 !important，并用 #article-container 的 ID 前缀把特异性拉高，
+   确保压过 .highlight .container pre 之类的嵌套选择器 */
+code,
+kbd,
+pre,
+samp,
+tt,
+.highlight,
+.highlight .line,
+.highlight .line-number,
+.code-tools-btn,
+#article-container code,
+#article-container pre,
+#article-container kbd,
+#article-container .highlight,
+#article-container .highlight * {
+  font-family: 'JetBrains Mono', consolas, Menlo, 'PingFang SC',
+    'Microsoft YaHei', monospace !important;
+}
