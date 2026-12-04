@@ -7,7 +7,7 @@
 <h3 id="前言"><a href="#前言" class="headerlink" title="前言"></a><em>前言</em></h3><p>这里只是梳理了一遍 <a href="https://wiki.archlinux.org/title/Installation_guide">ArchWiki</a> 上的安装步骤，加以自己的见解，一切以官方为准……<br><br>那么现在开始吧！</p>
 </blockquote>
 <h2 id="1-准备工作"><a href="#1-准备工作" class="headerlink" title="1. 准备工作"></a>1. 准备工作</h2><p>你应该已经进入了 Archlinux 的 Live环境。这并不会太难。</p>
-<p>那么它现在看起来是这样的：<br><img src="/image.png" alt="alt text"></p>
+<p>那么它现在看起来是这样的：<br><img src="/img/archlinux-uefi-1.png" alt="alt text"></p>
 <h2 id="2-联网"><a href="#2-联网" class="headerlink" title="2. 联网"></a>2. 联网</h2><p>一般来说，Archlinux 的安装<strong>必须依赖</strong>网络连接，因为新系统都是从网络下载的。</p>
 <p>如果你是<strong>虚拟机</strong>，那么应该已经联网了（如果主机有网的话），建议把联网方式改为桥接。</p>
 <p>如果你是<strong>实体机</strong>，那么可以使用 <a href="https://wiki.archlinuxcn.org/wiki/Iwd">iwd</a> 来联网。Wiki上写的已经比较全面了。</p>
@@ -29,7 +29,7 @@
 <p>应该会出现类似的输出：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">$ ssh root@192.168.1.58</span><br><span class="line">The authenticity of host <span class="string">&#x27;192.168.1.58 (192.168.1.58)&#x27;</span> can<span class="string">&#x27;t be established.</span></span><br><span class="line"><span class="string">ED25519 key fingerprint is: SHA256:bIwL5PAQnxY1YvEjDnqxb2Z8CmT6UVnNaRPe10X544c</span></span><br><span class="line"><span class="string">This key is not known by any other names.</span></span><br><span class="line"><span class="string">Are you sure you want to continue connecting (yes/no/[fingerprint])? </span></span><br></pre></td></tr></table></figure>
 <p>这里输入yes，之后看提示输入密码即可</p>
-<p><img src="/image-1.png" alt="alt text"></p>
+<p><img src="/img/archlinux-uefi-2.png" alt="alt text"></p>
 <p>最后出现这样的输出就是成功了。</p>
 <h2 id="3-修改镜像"><a href="#3-修改镜像" class="headerlink" title="3. 修改镜像"></a>3. 修改镜像</h2>]]></content>
   </entry>
