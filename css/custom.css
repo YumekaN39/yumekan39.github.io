@@ -135,3 +135,10 @@ html[data-theme='dark'] #page-header:not(.not-top-img)::before {
 #site-subtitle {
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
 }
+
+/* 文章底部分页块（PREVIOUS / NEXT）。
+   主题给无封面的块铺 --default-bg-color（主题蓝），整块蓝得很突兀；
+   改用 --btn-bg，和侧栏「Follow Me」按钮同色（暗色下 #1f1f1f） */
+#pagination.pagination-post .pagination-related .cover {
+  background: var(--btn-bg) !important;
+}
