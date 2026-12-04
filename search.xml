@@ -1,6 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <search>
   <entry>
+    <title>Archlinux(UEFI)的安装笔记</title>
+    <url>/2026/12/04/Archlinux-UEFI-%E7%9A%84%E5%AE%89%E8%A3%85%E7%AC%94%E8%AE%B0/</url>
+    <content><![CDATA[<h2 id="Archlinux-UEFI-的安装笔记"><a href="#Archlinux-UEFI-的安装笔记" class="headerlink" title="Archlinux (UEFI) 的安装笔记"></a>Archlinux (UEFI) 的安装笔记</h2><blockquote>
+<h3 id="前言"><a href="#前言" class="headerlink" title="前言"></a><em>前言</em></h3><p>这里只是梳理了一遍 <a href="https://wiki.archlinux.org/title/Installation_guide">ArchWiki</a> 上的安装步骤，加以自己的见解，一切以官方为准……<br><br>那么现在开始吧！</p>
+</blockquote>
+<h2 id="1-准备工作"><a href="#1-准备工作" class="headerlink" title="1. 准备工作"></a>1. 准备工作</h2><p>你应该已经进入了 Archlinux 的 Live环境。这并不会太难。</p>
+<p>那么它现在看起来是这样的：<br><img src="/image.png" alt="alt text"></p>
+<h2 id="2-联网"><a href="#2-联网" class="headerlink" title="2. 联网"></a>2. 联网</h2><p>一般来说，Archlinux 的安装<strong>必须依赖</strong>网络连接，因为新系统都是从网络下载的。</p>
+<p>如果你是<strong>虚拟机</strong>，那么应该已经联网了（如果主机有网的话），建议把联网方式改为桥接。</p>
+<p>如果你是<strong>实体机</strong>，那么可以使用 <a href="https://wiki.archlinuxcn.org/wiki/Iwd">iwd</a> 来联网。Wiki上写的已经比较全面了。</p>
+<h3 id="2-5-可选-使用-ssh-连接-不需要可以跳到-3-修改镜像"><a href="#2-5-可选-使用-ssh-连接-不需要可以跳到-3-修改镜像" class="headerlink" title="2.5 (可选) 使用 ssh 连接 | 不需要可以跳到 3. 修改镜像"></a>2.5 (可选) 使用 ssh 连接 | 不需要可以跳到 <a href="#3-%E4%BF%AE%E6%94%B9%E9%95%9C%E5%83%8F">3. 修改镜像</a></h3><p>显然，在tty里（也就是一开始的那个界面）非常难受。</p>
+<p>如果你有另一台机器的话，推荐使用ssh连接要安装的机器。</p>
+<p>首先要开启 OpenSSH 服务，</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">$ systemctl start sshd.service</span><br></pre></td></tr></table></figure>
+<p>然后查看局域网内的ip地址，</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">$ ip addr show</span><br></pre></td></tr></table></figure>
+<p>应该会出现类似这样的输出：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">$ ip addr show</span><br><span class="line">1: lo: &lt;LOOPBACK,UP,LOWER_UP&gt; mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000</span><br><span class="line">    <span class="built_in">link</span>/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00</span><br><span class="line">    inet 127.0.0.1/8 scope host lo</span><br><span class="line">       valid_lft forever preferred_lft forever</span><br><span class="line">    inet6 ::1/128 scope host noprefixroute </span><br><span class="line">       valid_lft forever preferred_lft forever</span><br><span class="line">2: enp0s3: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc fq_codel state UP group default qlen 1000</span><br><span class="line">    <span class="built_in">link</span>/ether 08:00:27:bb:2b:e7 brd ff:ff:ff:ff:ff:ff</span><br><span class="line">    altname enx080027bb2be7</span><br><span class="line">    inet 192.168.1.58/24 metric 100 brd 192.168.1.255 scope global dynamic enp0s3</span><br><span class="line">       valid_lft 255528sec preferred_lft 255528sec</span><br><span class="line">    inet6 2409:8a3c:bc2:47f0:e4a9:954a:5fa6:3da4/64 scope global temporary dynamic </span><br><span class="line">       valid_lft 169130sec preferred_lft 82276sec</span><br><span class="line">    inet6 2409:8a3c:bc2:47f0:a00:27ff:febb:2be7/64 scope global dynamic mngtmpaddr noprefixroute </span><br><span class="line">       valid_lft 259098sec preferred_lft 172698sec</span><br><span class="line">    inet6 fe80::a00:27ff:febb:2be7/64 scope <span class="built_in">link</span> proto kernel_ll </span><br><span class="line">       valid_lft forever preferred_lft forever</span><br></pre></td></tr></table></figure>
+<p>忽略lo的那一堆，下面的enp0s3（或其他）里，第一个inet后面跟着的 192.168.xx.xx就是了。</p>
+<p>ssh连接需要密码，给当前用户（也就是root）设置密码，</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">$ passwd</span><br></pre></td></tr></table></figure>
+
+<p>接下来在另一台机器打开终端，输入，</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">ssh root@192.168.xx.xx <span class="comment"># 记得换成你实际的局域网ip</span></span><br></pre></td></tr></table></figure>
+
+<p>应该会出现类似的输出：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">$ ssh root@192.168.1.58</span><br><span class="line">The authenticity of host <span class="string">&#x27;192.168.1.58 (192.168.1.58)&#x27;</span> can<span class="string">&#x27;t be established.</span></span><br><span class="line"><span class="string">ED25519 key fingerprint is: SHA256:bIwL5PAQnxY1YvEjDnqxb2Z8CmT6UVnNaRPe10X544c</span></span><br><span class="line"><span class="string">This key is not known by any other names.</span></span><br><span class="line"><span class="string">Are you sure you want to continue connecting (yes/no/[fingerprint])? </span></span><br></pre></td></tr></table></figure>
+<p>这里输入yes，之后看提示输入密码即可</p>
+<p><img src="/image-1.png" alt="alt text"></p>
+<p>最后出现这样的输出就是成功了。</p>
+<h2 id="3-修改镜像"><a href="#3-修改镜像" class="headerlink" title="3. 修改镜像"></a>3. 修改镜像</h2>]]></content>
+  </entry>
+  <entry>
     <title>Hello World</title>
     <url>/2026/11/28/hello-world/</url>
     <content><![CDATA[<p>Welcome to <a href="https://hexo.io/">Hexo</a>! This is your very first post. Check <a href="https://hexo.io/docs/">documentation</a> for more info. If you get any problems when using Hexo, you can find the answer in <a href="https://hexo.io/docs/troubleshooting.html">troubleshooting</a> or you can ask me on <a href="https://github.com/hexojs/hexo/issues">GitHub</a>.</p>
@@ -26,10 +59,5 @@
 
 
 ]]></content>
-  </entry>
-  <entry>
-    <title>Archlinux(UEFI)的安装笔记</title>
-    <url>/2026/12/04/Archlinux-UEFI-%E7%9A%84%E5%AE%89%E8%A3%85%E7%AC%94%E8%AE%B0/</url>
-    <content><![CDATA[<h2 id="Archlinux-UEFI-的安装笔记"><a href="#Archlinux-UEFI-的安装笔记" class="headerlink" title="Archlinux (UEFI) 的安装笔记"></a>Archlinux (UEFI) 的安装笔记</h2>]]></content>
   </entry>
 </search>
